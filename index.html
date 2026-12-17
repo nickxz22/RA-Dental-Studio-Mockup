@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RA Dental Studio patient guide (mockup)</title>
+<meta name="claude:search" content="Concept mockup of a dental patient education page. Patients pick a procedure, crown or root canal, and tap through illustrated steps with notes on what they will feel. Gold, black and white styling with simple tooth drawings and a short FAQ.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap">
+<style>
+  :root{
+    --ink:#1a1a1a; --muted:#5e584f; --bg:#faf7f2; --card:#ffffff;
+    --teal:#9c7a45; --teal-soft:#f6eee2; --line:#ece4d8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Montserrat,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+  .ribbon{background:#fff6dc;color:#7a5b00;font-size:13px;text-align:center;padding:8px 12px;border-bottom:1px solid #f0e2b0}
+  header{background:var(--card);border-bottom:1px solid var(--line)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:20px;letter-spacing:2px;text-transform:uppercase}
+  .brand span{color:var(--ink);font-weight:400}
+  .btn{display:inline-block;background:var(--teal);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none}
+  .btn.ghost{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+  .btn:disabled{opacity:.35;cursor:default}
+  .hero{padding:44px 0 24px}
+  .hero h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 10px}
+  .hero p{color:var(--muted);font-size:17px;max-width:620px;margin:0}
+  .tabs{display:flex;gap:10px;margin:28px 0 18px;flex-wrap:wrap}
+  .tab{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer;color:var(--ink)}
+  .tab[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .stage{display:grid;grid-template-columns:1fr 1fr;gap:24px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+  @media (max-width:720px){.stage{grid-template-columns:1fr}}
+  .art{background:linear-gradient(180deg,#f6eee2,#fdfaf5);border-radius:16px;display:flex;align-items:center;justify-content:center;min-height:300px}
+  .art svg{width:100%;max-width:260px;height:auto}
+  .layer{transition:opacity .35s ease}
+  .stepnum{color:var(--teal);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+  .copy h2{margin:6px 0 10px;font-size:24px}
+  .copy p{color:var(--muted);font-size:16px;margin:0 0 14px}
+  .feel{background:var(--teal-soft);border-radius:12px;padding:12px 14px;font-size:15px}
+  .feel b{color:var(--teal)}
+  .controls{display:flex;align-items:center;justify-content:space-between;margin-top:22px;gap:12px}
+  .dots{display:flex;gap:8px}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--line);border:0;padding:0;cursor:pointer}
+  .dot.on{background:var(--teal)}
+  .faq{margin:36px 0}
+  .faq h3{font-size:20px;margin:0 0 12px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+  summary{font-weight:600;cursor:pointer}
+  details p{color:var(--muted);margin:10px 0 0}
+  .cta{background:var(--ink);color:#fff;border-radius:20px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:36px}
+  .cta h3{margin:0 0 4px;font-size:20px}
+  .cta p{margin:0;color:#d9ccb8}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:20px 0 40px}
+</style>
+</head>
+<body>
+<div class="ribbon"><b>Sample design for review only.</b> Not licensed for use, copying or publishing. Contact the designer for the full version.</div>
+<div style="background:#c4a06a;height:6px"></div><header><div class="wrap nav">
+  <div class="brand">RA <span>Dental Studio</span></div>
+  <a class="btn" href="#book">Book a visit</a>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Know what to expect, before you sit in the chair.</h1>
+    <p>Tap through each step of common treatments with simple drawings. No jargon and no surprises, so you can come in feeling relaxed.</p>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-proc="crown" aria-selected="true">Dental crown</button>
+    <button class="tab" role="tab" data-proc="rootcanal" aria-selected="false">Root canal</button>
+  </div>
+
+  <section class="stage" aria-live="polite">
+    <div class="art">
+      <svg viewBox="0 0 200 260" role="img" aria-label="Illustration of the current step">
+        <!-- tooth body + roots -->
+        <path class="layer" id="roots" d="M58,95 L142,95 L136,130 L125,230 C123,245 110,245 108,230 L100,155 L92,230 C90,245 77,245 75,230 L64,130 Z" fill="#fbf7ee" stroke="#b8a98a" stroke-width="2"/>
+        <!-- original crown -->
+        <path class="layer" id="crownOrig" d="M58,95 C52,70 55,35 70,30 C85,25 90,35 100,32 C110,35 115,25 130,30 C145,35 148,70 142,95 Z" fill="#fbf7ee" stroke="#b8a98a" stroke-width="2"/>
+        <!-- ghost outline of original after shaping -->
+        <path class="layer" id="ghost" d="M58,95 C52,70 55,35 70,30 C85,25 90,35 100,32 C110,35 115,25 130,30 C145,35 148,70 142,95" fill="none" stroke="#9aa9b8" stroke-width="2" stroke-dasharray="5 5"/>
+        <!-- shaped stump -->
+        <path class="layer" id="stump" d="M64,95 C62,75 67,58 80,55 L120,55 C133,58 138,75 136,95 Z" fill="#fbf7ee" stroke="#b8a98a" stroke-width="2"/>
+        <!-- pulp -->
+        <path class="layer" id="pulp" d="M88,95 C86,72 92,62 100,62 C108,62 114,72 112,95 L106,150 L103,222 L100,160 L97,222 L94,150 Z" fill="#f4a6a6"/>
+        <!-- decay spot -->
+        <circle class="layer" id="decay" cx="124" cy="50" r="9" fill="#6b4f3a" opacity=".85"/>
+        <!-- access opening -->
+        <rect class="layer" id="access" x="94" y="30" width="12" height="36" rx="4" fill="#3b4652"/>
+        <!-- seal on top -->
+        <rect class="layer" id="seal" x="92" y="30" width="16" height="22" rx="5" fill="#cfd6dd" stroke="#8d99a5" stroke-width="1.5"/>
+        <!-- cleaning file -->
+        <g class="layer" id="file">
+          <rect x="94" y="0" width="12" height="16" rx="3" fill="#9c7a45"/>
+          <line x1="100" y1="16" x2="101" y2="205" stroke="#7c8792" stroke-width="2.5"/>
+        </g>
+        <!-- temporary cap -->
+        <path class="layer" id="capTemp" d="M56,97 C50,70 53,33 69,27 C85,22 90,32 100,29 C110,32 115,22 131,27 C147,33 150,70 144,97 Z" fill="#dfe4ea" stroke="#9aa6b2" stroke-width="2"/>
+        <!-- permanent cap -->
+        <g class="layer" id="capPerm">
+          <path d="M56,97 C50,70 53,33 69,27 C85,22 90,32 100,29 C110,32 115,22 131,27 C147,33 150,70 144,97 Z" fill="#ffffff" stroke="#6fa3c0" stroke-width="2.5"/>
+          <path d="M72,40 C78,34 86,36 88,44" fill="none" stroke="#cfe6f2" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <!-- scanner wand -->
+        <g class="layer" id="scanner">
+          <rect x="60" y="2" width="80" height="16" rx="8" fill="#9c7a45"/>
+          <path d="M80,18 L70,52 M100,18 L100,52 M120,18 L130,52" stroke="#c9a873" stroke-width="2" stroke-dasharray="3 4"/>
+        </g>
+        <!-- numbing ring -->
+        <circle class="layer" id="numb" cx="100" cy="120" r="92" fill="none" stroke="#c9a873" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+        <!-- gums -->
+        <path d="M0,118 C40,108 70,122 100,116 C130,110 160,124 200,116 L200,260 L0,260 Z" fill="#f2a7b4" opacity=".55"/>
+      </svg>
+    </div>
+
+    <div class="copy">
+      <div class="stepnum" id="stepnum">Step 1 of 5</div>
+      <h2 id="title"></h2>
+      <p id="body"></p>
+      <div class="feel"><b>What you'll feel:</b> <span id="feel"></span></div>
+      <div class="controls">
+        <button class="btn ghost" id="prev">Back</button>
+        <div class="dots" id="dots"></div>
+        <button class="btn" id="next">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h3>Common questions</h3>
+    <details><summary>How long does it take?</summary><p>Most crowns take two visits about two weeks apart. Many root canals are done in one or two visits. We'll give you a time estimate for your own visit.</p></details>
+    <details><summary>Will it hurt?</summary><p>The area is fully numbed first. Most people say they feel pressure, not pain. Mild soreness for a few days afterward is normal.</p></details>
+    <details><summary>What should I do afterward?</summary><p>Wait until the numbness wears off before eating, and follow the care notes we give you. Call us if something doesn't feel right.</p></details>
+  </section>
+
+  <section class="cta" id="book">
+    <div><h3>Still have questions?</h3><p>Our team is happy to walk you through your treatment.</p></div>
+    <a class="btn" href="#book">Request an appointment</a>
+  </section>
+</main>
+<footer>Illustrations are simplified for explanation. Your dentist will go over the details of your own treatment.<br><br>© 2026 Sample design. Not licensed for use, copying or publishing without written permission from the designer.</footer>
+
+<script>
+const ALL=["roots","crownOrig","ghost","stump","pulp","decay","access","seal","file","capTemp","capPerm","scanner","numb"];
+const P={
+  crown:[
+    {t:"Check and numb the tooth",b:"We look at the damaged or weakened tooth, then numb the area so you stay comfortable.",f:"A small pinch, then numbness for a few hours.",show:["roots","crownOrig","pulp","decay","numb"]},
+    {t:"Gently shape the tooth",b:"We remove the damaged part and shape the tooth a little smaller so a crown can fit over it like a cap.",f:"Pressure and vibration, no pain.",show:["roots","ghost","stump","pulp"]},
+    {t:"Take a quick scan",b:"A digital scan or impression records the exact shape so your crown is made to fit you.",f:"Nothing, just hold still for a minute.",show:["roots","stump","pulp","scanner"]},
+    {t:"Wear a temporary crown",b:"A temporary crown protects the tooth while your permanent one is made.",f:"Normal. Avoid sticky foods on that side.",show:["roots","stump","pulp","capTemp"]},
+    {t:"Place your permanent crown",b:"We check the fit and bite, then bond the new crown in place. It looks and works like a natural tooth.",f:"Possibly a little sensitivity for a few days.",show:["roots","stump","pulp","capPerm"]}
+  ],
+  rootcanal:[
+    {t:"Check and numb the tooth",b:"An infected or inflamed nerve inside the tooth can cause pain. We numb the area before starting.",f:"A small pinch, then numbness.",show:["roots","crownOrig","pulp","numb"],pulp:"#e0524f"},
+    {t:"Make a small opening",b:"A tiny opening in the top of the tooth lets us reach the inflamed tissue inside.",f:"Pressure and vibration, no pain.",show:["roots","crownOrig","pulp","access"],pulp:"#e0524f"},
+    {t:"Clean the canals",b:"Fine instruments remove the inflamed tissue and clean the inside of the roots.",f:"Mostly pressure. Most people find it much like a filling.",show:["roots","crownOrig","pulp","access","file"],pulp:"#ffffff"},
+    {t:"Fill and seal the canals",b:"The cleaned canals are filled with a rubber-like material to keep bacteria out.",f:"Nothing new. You're almost done.",show:["roots","crownOrig","pulp","access"],pulp:"#f0a35e"},
+    {t:"Close and protect the tooth",b:"The opening is sealed. Back teeth usually get a crown afterward to keep them strong.",f:"Some tenderness for a few days is normal.",show:["roots","crownOrig","pulp","seal","capPerm"],pulp:"#f0a35e"}
+  ]
+};
+let proc="crown",i=0;
+const $=id=>document.getElementById(id);
+function render(){
+  const s=P[proc][i],n=P[proc].length;
+  ALL.forEach(id=>{$(id).style.opacity=s.show.includes(id)?1:0});
+  $("pulp").setAttribute("fill",s.pulp||"#f4a6a6");
+  $("stepnum").textContent=`Step ${i+1} of ${n}`;
+  $("title").textContent=s.t;$("body").textContent=s.b;$("feel").textContent=s.f;
+  $("prev").disabled=i===0;
+  $("next").textContent=i===n-1?"Start over":"Next";
+  $("dots").innerHTML="";
+  for(let k=0;k<n;k++){const d=document.createElement("button");d.className="dot"+(k===i?" on":"");d.setAttribute("aria-label","Go to step "+(k+1));d.onclick=()=>{i=k;render()};$("dots").appendChild(d)}
+}
+$("prev").onclick=()=>{if(i>0){i--;render()}};
+$("next").onclick=()=>{i=i<P[proc].length-1?i+1:0;render()};
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected","false"));
+  t.setAttribute("aria-selected","true");proc=t.dataset.proc;i=0;render();
+});
+render();
+</script>
+</body>
+</html>
